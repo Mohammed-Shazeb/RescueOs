@@ -1,5 +1,7 @@
 # Deployment preparation
 
+Current free deployment configuration uses Render Free for the API, Neon Postgres for persistent hosted state, and Vercel for the frontend. DATABASE_URL is required on Render. No persistent disk is used. Local development retains SQLite when DATABASE_URL is absent. Hosted updates use an atomic revision comparison to prevent competing acceptances. Existing local sample sessions are not copied to Neon; hosted sessions initialize their own resettable demonstration data. Render Free can sleep when idle, so initial requests may be slow. Public workflow verification is still pending. The paid-disk notes below describe the earlier deployment option.
+
 ## Vercel frontend and Render backend
 
 Both services deploy this repository. Deploy Render with render.yaml first, keeping one instance and the persistent disk. On Vercel select Next.js and Node 24, then set RESCUE_BACKEND_URL to the exact HTTPS Render service origin before building. This enables beforeFiles rewrites for /api/* so the browser uses the Vercel origin and its HTTPOnly session cookie. Do not set RESCUE_BACKEND_URL on Render: Render owns the API and SQLite storage.

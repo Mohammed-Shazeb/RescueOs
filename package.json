@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:judge": "tsc lib/rescue.ts lib/store.ts lib/demo-guide.ts --outDir .playwright-cli/rules --module commonjs --target es2022 --esModuleInterop --skipLibCheck && node scripts/judge-check.cjs",
