@@ -2,7 +2,9 @@
 
 Campus food rescue with a resettable, guided judge simulation. Built with Next.js App Router, TypeScript and Tailwind CSS. Hosted persistence uses Neon Postgres; local development uses SQLite.
 
-[Live app](https://rescueos-one.vercel.app/) · [Guided demo](https://rescueos-one.vercel.app/demo?tour=recovery) · [Source](https://github.com/Mohammed-Shazeb/ClashDoctor) Every meal count shown in this demo is simulated.
+[Live app](https://rescueos-one.vercel.app/) · [Guided demo](https://rescueos-one.vercel.app/demo?tour=recovery) · [Source](https://github.com/Mohammed-Shazeb/RescueOs)
+
+Every meal count shown in this demo is simulated.
 
 ## Run
 

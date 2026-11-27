@@ -4,7 +4,7 @@ Public demo verified on desktop and mobile on November 27, 2026.
 
 Demo: https://rescueos-one.vercel.app/demo?tour=recovery
 
-Source: https://github.com/Mohammed-Shazeb/ClashDoctor
+Source: https://github.com/Mohammed-Shazeb/RescueOs
 
 RescueOS helps campus food rescue coordinators recover time-sensitive pickups after a volunteer cancels. A cafeteria can have food ready and a pantry waiting, yet lose the handoff because its assigned volunteer can no longer collect it. The project focuses on that gap between a cancellation and a confirmed replacement.
 

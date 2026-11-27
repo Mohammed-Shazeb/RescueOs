@@ -4,7 +4,7 @@ Deployed and browser-tested November 27, 2026.
 
 - Frontend: https://rescueos-one.vercel.app/
 - API: https://rescueos-api.onrender.com/
-- Source: https://github.com/Mohammed-Shazeb/ClashDoctor
+- Source: https://github.com/Mohammed-Shazeb/RescueOs
 - Database: Neon Postgres, project RescueOS.
 
 ## Configuration
