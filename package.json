@@ -10,10 +10,13 @@
     "test:judge": "tsc lib/rescue.ts lib/store.ts lib/demo-guide.ts --outDir .playwright-cli/rules --module commonjs --target es2022 --esModuleInterop --skipLibCheck && node scripts/judge-check.cjs",
     "test:matching": "tsc lib/rescue.ts lib/store.ts --outDir .playwright-cli/rules --module commonjs --target es2022 --esModuleInterop --skipLibCheck && node scripts/matching-check.cjs"
   },
-  "engines": { "node": ">=22.13.0" },
+  "engines": {
+    "node": ">=22.13.0"
+  },
   "dependencies": {
     "@fontsource-variable/manrope": "^5.2.0",
     "@fontsource-variable/newsreader": "^5.2.0",
+    "@neondatabase/serverless": "^1.2.2",
     "lucide-react": "^0.577.0",
     "next": "^16.2.0",
     "react": "^19.2.0",
@@ -29,5 +32,3 @@
     "typescript": "^5.9.0"
   }
 }
-
-

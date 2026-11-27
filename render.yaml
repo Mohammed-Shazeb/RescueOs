@@ -2,7 +2,7 @@ services:
   - type: web
     name: rescueos-demo
     runtime: node
-    plan: 0.5c-512mb
+    plan: free
     numInstances: 1
     buildCommand: npm ci --include=dev && npm run build
     startCommand: npm run start -- --hostname 0.0.0.0 --port $PORT
@@ -12,9 +12,5 @@ services:
         value: "24"
       - key: NODE_ENV
         value: production
-      - key: RESCUE_DATA_DIR
-        value: /var/data/rescueos
-    disk:
-      name: rescueos-data
-      mountPath: /var/data
-      sizeGB: 1
+      - key: DATABASE_URL
+        sync: false

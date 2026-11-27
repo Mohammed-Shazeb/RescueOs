@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { randomUUID } from "node:crypto";
-import { mutate, readState } from "../../../lib/store";
+import { mutate, readState } from "../../../lib/persistence";
 import type { DemoState } from "../../../lib/rescue";
 
 export const runtime = "nodejs";
@@ -21,7 +21,7 @@ async function session(request: Request) {
 export async function GET(request: Request) {
   const mode = new URL(request.url).searchParams.get("tour");
   const tour: DemoState["tour"] = mode === "recovery" || mode === "no-backup" ? mode : undefined;
-  return Response.json(readState(await session(request), tour), { headers: { "Cache-Control": "no-store" } });
+  return Response.json(await readState(await session(request), tour), { headers: { "Cache-Control": "no-store" } });
 }
 
 export async function POST(request: Request) {
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
   try { input = await request.json(); }
   catch { return Response.json({ error: "Invalid request." }, { status: 400 }); }
   if (!input || typeof input !== "object" || Array.isArray(input)) return Response.json({ error: "Invalid action." }, { status: 400 });
-  try { return Response.json(mutate(input, await session(request))); }
+  try { return Response.json(await mutate(input, await session(request))); }
   catch (error) {
     return Response.json({ error: error instanceof Error ? error.message : "Unable to save the rescue." }, { status: 400 });
   }

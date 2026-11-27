@@ -8,7 +8,7 @@ function event(state: DemoState, actor: string, text: string) {
   return { id: randomUUID(), at: state.now, recordedAt: new Date().toISOString(), actor, text };
 }
 
-function seed(revision = 0, tour?: DemoState["tour"]): DemoState {
+export function seed(revision = 0, tour?: DemoState["tour"]): DemoState {
   const now = new Date();
   now.setSeconds(0, 0);
   const state: DemoState = {
@@ -65,7 +65,19 @@ export function mutate(input: Record<string, unknown>, session = "default"): Dem
   const db = database(session);
   try {
     db.exec("BEGIN IMMEDIATE");
-    let state: DemoState = JSON.parse((db.prepare("SELECT payload FROM shifts WHERE id=?").get(session) as { payload: string }).payload);
+    const current: DemoState = JSON.parse((db.prepare("SELECT payload FROM shifts WHERE id=?").get(session) as { payload: string }).payload);
+    const state = transition(current, input);
+    db.prepare("UPDATE shifts SET payload=? WHERE id=?").run(JSON.stringify(state), session);
+    db.exec("COMMIT");
+    return state;
+  } catch (error) {
+    if (db.isTransaction) db.exec("ROLLBACK");
+    throw error;
+  } finally { db.close(); }
+}
+
+export function transition(current: DemoState, input: Record<string, unknown>): DemoState {
+    let state = structuredClone(current);
     if (input.revision !== state.revision) throw new Error("This shift changed in another tab. The latest data has been loaded. Try again.");
     const role = input.role as Role;
     const action = input.action;
@@ -152,12 +164,6 @@ export function mutate(input: Record<string, unknown>, session = "default"): Dem
       } else throw new Error("Unknown action.");
     }
     state.revision++;
-    db.prepare("UPDATE shifts SET payload=? WHERE id=?").run(JSON.stringify(state), session);
-    db.exec("COMMIT");
     return state;
-  } catch (error) {
-    if (db.isTransaction) db.exec("ROLLBACK");
-    throw error;
-  } finally { db.close(); }
 }
 
