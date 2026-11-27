@@ -1,6 +1,6 @@
 # RescueOS demo script
 
-Target duration is about 2 minutes 40 seconds, including clicks. This script follows the locally verified guided simulation. Before presenting, open the landing page in a fresh browser session, or choose Replay recovery story. Use Show next action whenever a control is below the fold. The guide selects the next demo role automatically.
+Target duration is about 2 minutes 40 seconds, including clicks. This script follows the publicly verified simulation at https://rescueos-one.vercel.app/. Open it before recording and wait for the backend to wake. Allow extra time for network responses. Before presenting, open the landing page in a fresh browser session, or choose Replay recovery story. Use Show next action whenever a control is below the fold. The guide selects the next demo role automatically.
 
 **0:00–0:20.** Show the landing page and choose Try the demo.
 
@@ -28,7 +28,7 @@ Target duration is about 2 minutes 40 seconds, including clicks. This script fol
 
 **2:25–2:40.** Point to event history and the simulation label.
 
-“Each browser gets its own saved sample shift, so one judge’s reset doesn’t erase another’s progress. SQLite transactions protect acceptance and the event record. The current demo uses simulated identities and travel times. It has no live routing, notifications or verified real-world meal savings.”
+“Each browser gets its own saved sample shift, so one judge’s reset doesn’t erase another’s progress. Atomic database revision checks protect updates and the event record. The current demo uses simulated identities and travel times. It has no live routing, notifications or verified real-world meal savings.”
 
-If asked about hosting, say the local demo is verified and the deployment configuration is ready. Public hosting is deferred for local testing. Public URL validation has not run. Update that sentence only after actual deployment and public verification.
+If asked about hosting: “The frontend runs on Vercel, the API on Render Free, and persistent data in Neon Postgres. Both cancellation outcomes passed public desktop and mobile browser tests. The free backend can be slow after inactivity.”
 

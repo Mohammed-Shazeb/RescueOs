@@ -1,6 +1,28 @@
-# Local validation report
+# Validation report
 
-Validated November 13, 2026 in Asia/Calcutta. Deployment is deferred for local testing. No public URL has been created or verified.
+## Public deployment — November 27, 2026
+
+Origin: https://rescueos-one.vercel.app/. Frontend: Vercel. API: Render Free. Storage: Neon Postgres.
+
+Passed: npm run typecheck, npm run test:matching and npm run test:judge. Matching checks cover ranking, cancellation, no eligible backup, offer expiry, competing acceptance, decline and deadline expiry. These rule tests use local SQLite. The production webpack build passed before deployment; Vercel reported READY and Render reported live.
+
+curl.exe -s https://rescueos-one.vercel.app/api/health returned {"status":"ok"}.
+
+Public browser commands (PowerShell, project root):
+
+~~~powershell
+& 'C:/Users/ASUS/.codex/skills/playwright-cli/runtime/playwright-cli.cmd' open https://rescueos-one.vercel.app
+& 'C:/Users/ASUS/.codex/skills/playwright-cli/runtime/playwright-cli.cmd' run-code --filename=E:/Rescue-Os/scripts/judge-browser.js
+& 'C:/Users/ASUS/.codex/skills/playwright-cli/runtime/playwright-cli.cmd' close
+~~~
+
+Results: recovery, no-backup, donor extension, replay, reload, session isolation, verified impact, keyboard focus and reduced motion passed at both 1440px and 375px. No horizontal overflow or page/console errors were reported. Suggestions remained At risk; acceptance restored Back on track. Delivery produced 40 simulated meals / 1 delivery / 1 recovery; no-backup produced Needs attention and zero delivered meals.
+
+Limits: hosted concurrency stress testing, a controlled hosted restart test, a full accessibility audit and hackathon-specific eligibility checks have not run. All meal counts and identities are simulated.
+
+## Historical local validation
+
+Validated November 13, 2026 in Asia/Calcutta. The following historical local results predate deployment; current public results are above.
 
 | Exact command | Outcome |
 | --- | --- |

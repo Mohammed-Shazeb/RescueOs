@@ -1,6 +1,8 @@
 # RescueOS
 
-Campus food rescue with a resettable, guided judge simulation. Built with Next.js App Router, TypeScript, Tailwind CSS and SQLite. Every meal count shown in this demo is simulated.
+Campus food rescue with a resettable, guided judge simulation. Built with Next.js App Router, TypeScript and Tailwind CSS. Hosted persistence uses Neon Postgres; local development uses SQLite.
+
+[Live app](https://rescueos-one.vercel.app/) · [Guided demo](https://rescueos-one.vercel.app/demo?tour=recovery) · [Source](https://github.com/Mohammed-Shazeb/ClashDoctor) Every meal count shown in this demo is simulated.
 
 ## Run
 
@@ -26,7 +28,7 @@ The guide covers listing, initial assignment, acceptance, cancellation with 25 m
 
 **Replay recovery story** starts an empty sample shift with a prefilled 40-meal listing form. **Replay no-backup story** runs the same initial story with Jordan unavailable. Maya cancels and Priya needs 32 minutes to travel, so the 25-minute pickup window has no eligible backup. The result is **Needs attention**. Resolve pickup window lets a coordinator record a donor-agreed extension. This action records an agreement within the simulation and does not contact anyone.
 
-Each browser receives an opaque HttpOnly, SameSite cookie identifying its own SQLite-backed shift. Reloads and server restarts preserve that shift when the database file is retained. A replay resets only that browser's sample data. The cookie lasts 30 days. Clearing cookies or using another browser starts a separate simulation. The guide resumes the saved story on return.
+Each browser receives an opaque HttpOnly, SameSite cookie identifying its own saved shift. Hosted shifts persist in Neon independently of Render's filesystem; local shifts persist in SQLite when the database file is retained. A replay resets only that browser's sample data. The cookie lasts 30 days. Clearing cookies or using another browser starts a separate simulation. The guide resumes the saved story on return.
 
 ## Impact
 
@@ -42,7 +44,7 @@ The scheduling model has no separate start time or delivery-duration estimate. A
 
 Offers last five demo minutes, capped by the pickup deadline. The clock is paused between actions. Advance 5 min exercises expiration. Declines and expired offers release the assignment and record an event. A replacement offer keeps the rescue At risk. Only the currently offered, still-eligible volunteer can accept and restore Back on track. Deadline expiry produces Needs attention.
 
-SQLite transactions and per-session revision checks reject stale or competing mutations. A stale client loads the latest shift before retrying. Events retain both simulated times and actual save timestamps.
+Hosted Postgres uses atomic compare-and-swap on the saved revision, so only one competing update can commit. Local SQLite uses transactions and the same revision checks. A stale client loads the latest shift before retrying. Events retain both simulated times and actual save timestamps.
 
 ## Validation
 
@@ -61,9 +63,9 @@ scripts/judge-browser.js is a Playwright CLI function for the full desktop and m
 
 SQLite lives at data/rescue.sqlite unless RESCUE_DATA_DIR points to another writable directory. The directory must be on persistent storage in production. Keep the complete SQLite database and its journals together. Runtime schema creation preserves older default demo data while adding per-browser shift rows.
 
-render.yaml defines one Node.js 24 web service and a 1 GB persistent disk. Render persistent disks require a paid service. It mounts /var/data and writes SQLite under /var/data/rescueos. Runtime health checks use /api/health to check database access. Build time does not need access to the runtime volume.
+The public app uses Vercel for the frontend, Render Free for the API and Neon Postgres for persistent storage. render.yaml defines a free Node service without a disk. DATABASE_URL is required privately on Render; missing database configuration fails rather than silently using temporary storage. /api/health checks database access.
 
-Use one server instance with that disk. This SQLite deployment has no multi-instance replication or failover. The public demo runs the same Next.js API and workflow as local development. Static-only and ephemeral-filesystem deployments do not satisfy this storage configuration. See docs/DEPLOYMENT.md.
+Vercel forwards /api/* using RESCUE_BACKEND_URL. Render permits the production origin via RESCUE_FRONTEND_ORIGIN. Render Free can sleep while idle, so the first request may be slow. Both public demo stories passed at 1440px and 375px on November 27, 2026. See docs/DEPLOYMENT.md.
 
 ## Current limits
 
